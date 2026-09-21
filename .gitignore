@@ -1,0 +1,28 @@
+# Python
+save/
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.idea/
+.vscode/
+
+# Environments
+venv/
+env/
+.venv/
+
+
+# Logs
+logs/
+runs/
+wandb/
+
+# Results that are too large
+outputs/
+results/
+
+# Temporary files
+*.log
+.DS_Store
