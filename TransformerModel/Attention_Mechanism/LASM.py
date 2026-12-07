@@ -9,9 +9,7 @@ from torch import Tensor, nn
 from torch.nn.modules.utils import _pair
 from torchvision.ops import deform_conv2d
 
-
 Size2T = Union[int, Tuple[int, int]]
-
 
 def autopad(
     kernel_size: Size2T,
