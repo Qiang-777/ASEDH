@@ -104,8 +104,8 @@ class ASEDH_Loss(torch.nn.Module):
         self.Y[ind, :] = y.float()
 
         S = (y @ y.t() > 0).float()
-        sigmoid_alpha = config["alpha"]
-        dot_product = sigmoid_alpha * u @ u.t()
+        sigmoid_beta = config["beta"]
+        dot_product = sigmoid_beta * u @ u.t()
         mask_positive = S > 0
         mask_negative = (1 - S).bool()
 
@@ -165,26 +165,24 @@ class ASEDH_Loss(torch.nn.Module):
                     break
         return hash_targets
 
-# 评估推理速度
 def evaluate_inference_speed(model, test_loader, device):
-    model.eval()  # 设置为评估模式
+    model.eval()  
     total_time = 0
     total_samples = 0
 
-    with torch.no_grad():  # 禁止梯度计算，节省内存
+    with torch.no_grad():  
         for images, labels, _ in test_loader:
             images = images.to(device)
 
-            start_time = time.time()  # 记录开始时间
-            outputs = model(images)  # 执行推理
-            end_time = time.time()  # 记录结束时间
+            start_time = time.time()  
+            outputs = model(images)  
+            end_time = time.time() 
 
-            total_time += end_time - start_time  # 累加时间
-            total_samples += images.size(0)  # 累加样本数量
+            total_time += end_time - start_time  
+            total_samples += images.size(0)  
 
-    # 计算每个样本的平均推理时间
     avg_inference_time = total_time / total_samples
-    # 计算吞吐量（每秒处理的样本数）
+
     throughput = total_samples / total_time
 
     return avg_inference_time, throughput
