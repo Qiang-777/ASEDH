@@ -51,7 +51,6 @@ def build_dataloader(
 
     return loader
 
-
 # ============================================================
 # Dataset configuration
 # ============================================================
@@ -182,7 +181,6 @@ def config_dataset(config):
     }
 
     return config
-
 
 # ============================================================
 # ImageList Dataset
@@ -331,10 +329,6 @@ def cifar_dataset(config):
         config["batch_size"]
     )
 
-    # ========================================================
-    # 固定种子
-    # ========================================================
-
     seed = int(
         config.get(
             "seed",
@@ -352,8 +346,6 @@ def cifar_dataset(config):
     if worker_init_fn is None:
         worker_init_fn = seed_worker
 
-    # 使用局部 RandomState
-    # 避免依赖全局 np.random 状态
     rng = np.random.RandomState(
         seed
     )
@@ -422,10 +414,6 @@ def cifar_dataset(config):
         train=False,
         transform=transform
     )
-
-    # ========================================================
-    # 合并数据
-    # ========================================================
 
     X = np.concatenate(
         (
@@ -529,7 +517,6 @@ def cifar_dataset(config):
         "cifar10-1"
     ):
 
-        # database 包含 train
         database_index = (
             np.concatenate(
                 (
@@ -591,7 +578,7 @@ def cifar_dataset(config):
     )
 
     # ========================================================
-    # 独立 DataLoader generator
+    # DataLoader generator
     #
     # train     : seed
     # test      : seed + 1
@@ -1711,7 +1698,7 @@ def validate(
         )
 
         # -----------------------------------------------
-        # 独立、确定性 visualization RNG
+        # visualization RNG
         # -----------------------------------------------
 
         visualization_seed = (
